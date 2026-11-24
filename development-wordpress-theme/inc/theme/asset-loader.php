@@ -16,9 +16,92 @@ class DevelopmentTheme_Asset_Loader {
 			'wp_enqueue_scripts',
 			array( $this, 'enqueue_assets' )
 		);
+		add_filter(
+			'wp_resource_hints',
+			array( $this, 'add_font_preconnects' ),
+			10,
+			2
+		);
+	}
+
+	/**
+	 * Preconnect to the Google Fonts origins.
+	 *
+	 * @param array  $urls          URLs for the resource hint type.
+	 * @param string $relation_type Hint type (e.g. preconnect).
+	 * @return array
+	 */
+	public function add_font_preconnects( $urls, $relation_type ) {
+		if ( 'preconnect' === $relation_type ) {
+			$urls[] = 'https://fonts.googleapis.com';
+			$urls[] = array(
+				'href'        => 'https://fonts.gstatic.com',
+				'crossorigin' => 'anonymous',
+			);
+		}
+
+		return $urls;
+	}
+
+	/**
+	 * Enqueue Font Awesome styles.
+	 *
+	 * @return array Enqueued stylesheet handles.
+	 */
+	private function enqueue_fontawesome() {
+		$styles = array(
+			'fontawesome',
+			'solid',
+			'brands',
+		);
+
+		$dependencies = array();
+		$base_path    = 'assets/build/vendor/fontawesome/css/';
+
+		// Core stylesheet is required by the icon styles.
+		$core_file = $base_path . 'fontawesome.min.css';
+
+		if ( ! file_exists( get_theme_file_path( $core_file ) ) ) {
+			return $dependencies;
+		}
+
+		foreach ( $styles as $style ) {
+			$file = $base_path . $style . '.min.css';
+			$path = get_theme_file_path( $file );
+
+			if ( ! file_exists( $path ) ) {
+				continue;
+			}
+
+			$handle = 'developmenttheme-fa-' . $style;
+
+			$style_dependencies = 'fontawesome' === $style
+				? array()
+				: array( 'developmenttheme-fa-fontawesome' );
+
+			wp_enqueue_style(
+				$handle,
+				get_theme_file_uri( $file ),
+				$style_dependencies,
+				(string) filemtime( $path )
+			);
+
+			$dependencies[] = $handle;
+		}
+
+		return $dependencies;
 	}
 
 	public function enqueue_assets() {
+
+		wp_enqueue_style(
+			'developmenttheme-google-fonts',
+			'https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap',
+			array(),
+			null
+		);
+
+		$css_dependencies = $this->enqueue_fontawesome();
 
 		$css_file = 'assets/build/css/theme.min.css';
 		$css_path = get_theme_file_path( $css_file );
@@ -27,7 +110,7 @@ class DevelopmentTheme_Asset_Loader {
 			wp_enqueue_style(
 				'developmenttheme-style',
 				get_theme_file_uri( $css_file ),
-				array(),
+				$css_dependencies,
 				(string) filemtime( $css_path )
 			);
 		}

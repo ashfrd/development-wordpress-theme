@@ -1,20 +1,47 @@
 .hero {
   position: relative;
-  padding: 120px 0 0;
+  padding: var(--header-height, 120px) 0 0;
   overflow: hidden;
 
   @include media-breakpoint-up(md) {
-    padding: 140px 0 0;
+    padding: var(--header-height, 140px) 0;
   }
 
   &__inner {
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
   &__content,
   &__text > :last-child {
     margin-bottom: 0;
+  }
+
+  &__buttons {
+    margin-top: 3.5rem;
+    gap: 1.5rem;
+    .button {
+      &:first-child {
+        background: var(--accent-primary);
+        color: var(--text-inverse);
+        border: 1px solid var(--border-glow-on-accent);
+        box-shadow: var(--shadow-sm);
+        &:hover {
+          background: var(--color-white);
+          color: var(--text-primary);
+          box-shadow: var(--shadow-md);
+        }
+      }
+      &:not(:first-child) {
+        background: var(--accent-peach);
+        color: var(--text-primary);
+        &:hover {
+          background: var(--color-white);
+          color: var(--text-primary);
+          box-shadow: var(--shadow-md);
+        }
+      }
+    }
   }
 
   &__image {
@@ -35,22 +62,24 @@
   &--centered-bg &__content {
     text-align: center;
     position: relative;
+
     .hero__text {
       max-width: 1080px;
       margin-left: auto;
       margin-right: auto;
       h1 {
-        margin-bottom: 1.25rem;
+        margin-bottom: 3.25rem;
       }
       p {
         max-width: 840px;
         margin-left: auto;
         margin-right: auto;
+        margin-bottom: 1.25rem;
         font-weight: 500;
-        font-size: 1.125rem;
+        font-size: 1rem;
         line-height: 1.3em;
         @include media-breakpoint-up(lg) {
-          font-size: 1.25rem;
+          font-size: 1rem;
         }
       }
     }
@@ -66,22 +95,28 @@
   &--centered-bg {
     display: flex;
     align-items: center;
-    min-height: 60vh;
     color: map-get($theme-colours, 'white');
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(map-get($theme-colours, 'black'), 0.45);
+    &.hero--has-video {
+      min-height: 80vh;
     }
   }
 
-  &__bg {
+  &__bg-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(map-get($theme-colours, 'black'), 0.45);
+    mix-blend-mode: color-burn;
+  }
+
+  &__bg,
+  &__bg-video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+
+  @include layout-colour-modifiers;
 }

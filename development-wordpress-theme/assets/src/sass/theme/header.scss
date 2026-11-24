@@ -21,13 +21,17 @@ html {
   top: 0;
   z-index: 1000;
   padding: 1rem 0;
-  background: map-get($theme-colours, 'white');
-  transition: padding 0.3s ease;
-
+  border-bottom: 1px solid transparent;
+  transition:
+    padding 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    top 0.3s ease;
   &__inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
   }
 
   &__logo {
@@ -43,7 +47,9 @@ html {
   }
 
   &.is-stuck {
-    box-shadow: 0 0.5rem 1.5rem rgba(map-get($theme-colours, 'black'), 0.15);
+    background: var(--text-primary);
+    border-bottom: 1px solid var(--border-quaternary);
+    box-shadow: var(--shadow-lg);
   }
 
   &__logo img {
@@ -60,11 +66,12 @@ html {
     right: 0;
     bottom: 0;
     z-index: 1001;
+    color: map-get($theme-colours, 'white');
     width: min(85vw, #{$header-drawer-width});
     padding: 5rem 1.5rem 2rem;
     overflow-y: auto;
-    background: map-get($theme-colours, 'white');
-    box-shadow: -0.5rem 0 1.5rem rgba(map-get($theme-colours, 'black'), 0.15);
+    background: var(--text-primary);
+    box-shadow: var(--shadow-lg);
     transform: translateX(100%);
     visibility: hidden;
     transition:
@@ -90,6 +97,11 @@ html {
     transition-delay: 0s;
   }
 
+  .nav-item {
+    position: relative;
+    font-size: 0.875rem;
+  }
+
   .nav-link {
     display: block;
     padding: 0.5rem 0;
@@ -100,7 +112,7 @@ html {
 
     &:hover,
     &:focus-visible {
-      color: map-get($theme-colours, 'red');
+      color: var(--accent-peach);
     }
   }
 
@@ -113,38 +125,42 @@ html {
   .dropdown-item {
     display: block;
     padding: 0.4rem 0;
-    color: inherit;
-    font-size: 0.9375rem;
+    color: var(--surface-glass-hover);
+    font-size: 0.875rem;
     @include transition(0.2s);
+    font-weight: 600;
+    text-decoration: none;
 
     &:hover,
     &:focus-visible,
     &.active {
-      color: map-get($theme-colours, 'red');
+      color: var(--accent-peach);
     }
   }
 
-  &__menu-ctas {
-    .button {
-      @include button-base;
-      background-color: map-get($theme-colours, 'red');
-      color: map-get($theme-colours, 'white');
+  &__socials {
+    display: flex;
+    gap: 1rem;
+    &-item,
+    &-link {
+      width: 24px;
+      height: 24px;
+      color: var(--color-white);
+      @include transition(0.2s);
       &:hover {
-        text-decoration: none;
-        background-color: map-get($theme-colours, 'blue');
-        color: map-get($theme-colours, 'white');
-      }
-      &--primary {
-        background-color: map-get($theme-colours, 'red');
-        color: map-get($theme-colours, 'white');
+        color: var(--accent-peach);
       }
     }
   }
 
   @include media-breakpoint-up(lg) {
     padding: 1rem 3rem;
+    &.is-stuck {
+      padding: 0.5rem 3rem;
+    }
     &__inner {
       gap: 53px;
+      justify-content: space-between;
     }
     &__menu {
       position: static;
@@ -161,7 +177,8 @@ html {
       &-flex {
         flex-direction: row;
         align-items: center;
-        gap: 1.625rem;
+        justify-content: flex-start;
+        gap: 3.5rem;
       }
     }
 
@@ -171,10 +188,8 @@ html {
       left: 0;
       z-index: 1002;
       min-width: 12rem;
-      padding: 0.5rem 0;
-      background: map-get($theme-colours, 'white');
-      border-radius: 0.5rem;
-      box-shadow: 0 0.5rem 1.5rem rgba(map-get($theme-colours, 'black'), 0.15);
+      padding: 0.5rem;
+      border-radius: 20px;
       opacity: 0;
       visibility: hidden;
       transform: translateY(0.5rem);
@@ -182,6 +197,10 @@ html {
         opacity 0.2s ease,
         transform 0.2s ease,
         visibility 0s linear 0.2s;
+      border: 1px solid var(--border-quaternary);
+      background: var(--text-primary);
+      color: var(--text-inverse);
+      box-shadow: var(--shadow-lg);
     }
 
     .nav-item:hover > .dropdown-menu,
@@ -195,6 +214,7 @@ html {
     .dropdown-item {
       padding: 0.5rem 1.25rem;
       white-space: nowrap;
+      color: inherit;
     }
   }
 }
@@ -222,7 +242,7 @@ html {
       display: block;
       width: 100%;
       height: 2px;
-      background: map-get($theme-colours, 'black');
+      background: map-get($theme-colours, 'white');
       transform-origin: center;
       transition:
         transform 0.3s ease,
@@ -249,7 +269,7 @@ html {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(map-get($theme-colours, 'black'), 0.5);
+    background: rgba(var(--text-primary), 0.5);
     opacity: 0;
     visibility: hidden;
     transition:

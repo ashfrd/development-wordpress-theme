@@ -1,14 +1,28 @@
+/* Buttons */
 .button {
   @include button-base;
+}
+.button--primary {
+  @include button-base;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--border-glow-on-accent);
+  box-shadow: var(--shadow-sm);
   &:hover {
-    text-decoration: none;
+    background: var(--color-white);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
   }
-  &--primary {
-    background-color: map-get($theme-colours, 'red');
-    color: map-get($theme-colours, 'white');
-    &:hover {
-      background-color: map-get($theme-colours, 'blue');
-      color: map-get($theme-colours, 'white');
-    }
+}
+
+.button--accent {
+  @include button-base;
+  background: var(--accent-peach);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glow-on-accent);
+  &:hover {
+    background: var(--color-white);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
   }
 }

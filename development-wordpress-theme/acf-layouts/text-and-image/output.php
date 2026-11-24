@@ -1,9 +1,12 @@
 <?php
 /**
  * Layout: Text & Image
+ *
+ * @package DevelopmentTheme
  */
 
-$layout   = get_sub_field( 'layout' ) ?: 'text_image';
+$layout   = get_sub_field( 'layout' );
+$layout   = $layout ? $layout : 'text_image';
 $text     = get_sub_field( 'text' );
 $button   = get_sub_field( 'button' );
 $image    = get_sub_field( 'image' );
@@ -25,7 +28,7 @@ $classes = array_merge( array( 'text-and-image', $modifier ), $colours['classes'
 				<?php endif; ?>
 				<?php if ( ! empty( $button['url'] ) ) : ?>
 					<div class="text-and-image__button">
-						<a class="button button--primary" href="<?php echo esc_url( $button['url'] ); ?>"<?php echo ! empty( $button['target'] ) ? ' target="' . esc_attr( $button['target'] ) . '" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $button['title'] ?: $button['url'] ); ?></a>
+						<a class="button button--primary" href="<?php echo esc_url( $button['url'] ); ?>"<?php echo ! empty( $button['target'] ) ? ' target="' . esc_attr( $button['target'] ) . '" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $button['title'] ); ?></a>
 					</div>
 				<?php endif; ?>
 			</div>

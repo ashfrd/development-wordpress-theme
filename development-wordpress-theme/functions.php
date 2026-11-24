@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Sets up theme features and registers theme resources.
+ */
 function developmenttheme_setup() {
 	load_theme_textdomain(
 		'developmenttheme',
@@ -35,6 +38,18 @@ function developmenttheme_setup() {
 		array(
 			'primary' => __( 'Primary Menu', 'developmenttheme' ),
 			'footer'  => __( 'Footer Menu', 'developmenttheme' ),
+		)
+	);
+
+	register_post_type(
+		'projects',
+		array(
+			'labels'   => array(
+				'name'          => __( 'Projects', 'developmenttheme' ),
+				'singular_name' => __( 'Project', 'developmenttheme' ),
+			),
+			'public'   => true,
+			'supports' => array( 'title', 'editor', 'thumbnail' ),
 		)
 	);
 }

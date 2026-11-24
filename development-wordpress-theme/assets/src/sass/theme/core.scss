@@ -1,0 +1,104 @@
+:root {
+  /* Main colours */
+  --color-background: #98b4d4;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Text */
+  --text-primary: #1f1a14;
+  --text-secondary: #34465d;
+  --text-inverse: #ffffff;
+
+  /* Accent colours */
+  --accent-primary: #25496f;
+  --accent-primary-hover: #1b3048;
+  --accent-peach: #e1a07c;
+  --accent-peach-hover: #d18f6a;
+  --accent-coral: #c86d54;
+  --accent-cream: #f5e6cf;
+  --accent-green: #355d50;
+
+  /* Surfaces */
+  --surface-base: #98b4d4;
+  --surface-card: #b2c7df;
+  --surface-card-hover: #c1d2e5;
+  --surface-raised: #ccdaea;
+  --surface-highlight: #eaf0f6;
+
+  /* Transparent surfaces */
+  --surface-glass: rgb(255 255 255 / 22%);
+  --surface-glass-hover: rgb(255 255 255 / 36%);
+  --surface-wash: rgb(27 48 72 / 4%);
+
+  /* Borders */
+  --border-depth: rgb(27 48 72 / 32%);
+  --border-base: rgb(27 48 72 / 21%);
+  --border-primary: rgb(255 255 255 / 75%);
+  --border-secondary: rgb(255 255 255 / 50%);
+  --border-tertiary: rgb(255 255 255 / 30%);
+  --border-quaternary: rgb(255 255 255 / 16%);
+
+  --border-translucent: rgb(27 48 72 / 16%);
+  --border-glow-on-surface-hover: rgb(255 255 255 / 88%);
+  --border-glow-on-accent: rgb(27 48 72 / 18%);
+
+  /* Shadows */
+  --shadow-color: 27 48 72;
+
+  --shadow-inset: inset 0 0 0 1px rgb(255 255 255 / 25%);
+
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 8%);
+
+  --shadow-sm: 0 2px 6px rgb(var(--shadow-color) / 8%), 0 4px 12px rgb(var(--shadow-color) / 5%);
+
+  --shadow-md: 0 4px 12px rgb(var(--shadow-color) / 8%), 0 12px 28px rgb(var(--shadow-color) / 10%);
+
+  --shadow-lg:
+    0 8px 24px rgb(var(--shadow-color) / 10%), 0 24px 48px rgb(var(--shadow-color) / 14%);
+
+  --shadow-glow: 0 0 0 1px var(--border-glow-on-surface-hover), 0 0 24px rgb(255 255 255 / 20%);
+}
+
+@supports (color: color-mix(in oklab, red, red)) {
+  :root {
+    /* Opaque surface colours */
+    --surface-card: color-mix(in oklab, var(--color-background) 75%, white);
+
+    --surface-card-hover: color-mix(in oklab, var(--color-background) 60%, white);
+
+    --surface-raised: color-mix(in oklab, var(--color-background) 50%, white);
+
+    --surface-highlight: color-mix(in oklab, var(--color-background) 20%, white);
+
+    /* Transparent surface colours */
+    --surface-glass: color-mix(in oklab, white 22%, transparent);
+
+    --surface-glass-hover: color-mix(in oklab, white 36%, transparent);
+
+    --surface-wash: color-mix(in oklab, var(--text-primary) 4%, transparent);
+
+    /* Translucent border */
+    --border-translucent: color-mix(in oklab, var(--text-primary) 16%, transparent);
+  }
+}
+
+@supports (color: oklch(80% 0.04 252)) {
+  :root {
+    /* Darker borders */
+    --border-depth: oklch(35% 0.05 252 / 0.32);
+    --border-base: oklch(35% 0.05 252 / 0.21);
+
+    /* Light surface borders */
+    --border-primary: oklch(98% 0.01 252 / 0.75);
+    --border-secondary: oklch(98% 0.01 252 / 0.5);
+    --border-tertiary: oklch(98% 0.01 252 / 0.3);
+    --border-quaternary: oklch(98% 0.01 252 / 0.16);
+
+    /* Special borders */
+    --border-translucent: oklch(30% 0.05 252 / 0.16);
+
+    --border-glow-on-surface-hover: oklch(99% 0.007 252 / 0.88);
+
+    --border-glow-on-accent: oklch(30% 0.05 252 / 0.18);
+  }
+}

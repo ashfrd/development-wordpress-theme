@@ -10,6 +10,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    h2 {
+      margin-bottom: 1.5rem;
+    }
   }
 
   &__icon {
@@ -32,11 +35,8 @@
 
   &__text {
     p {
-      font-size: 1.125rem;
+      font-size: 1rem;
       line-height: 1.3em;
-      @include media-breakpoint-up(lg) {
-        font-size: 1.25rem;
-      }
     }
   }
 

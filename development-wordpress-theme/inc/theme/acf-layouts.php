@@ -32,7 +32,7 @@ function developmenttheme_acf_layout_folder( $layout ) {
  * @param string $default_txt Text colour used when the field is empty.
  * @return array{classes: string[], styles: string[]}
  */
-function developmenttheme_layout_colour_settings( $base, $default_bg = 'yellow', $default_txt = 'black' ) {
+function developmenttheme_layout_colour_settings( $base, $default_bg = 'cerulean', $default_txt = 'black' ) {
 	$bg  = get_sub_field( 'background_colour' );
 	$txt = get_sub_field( 'text_colour' );
 
@@ -52,7 +52,7 @@ function developmenttheme_layout_colour_settings( $base, $default_bg = 'yellow',
 		if ( $custom_bg ) {
 			$styles[] = 'background-color:' . $custom_bg;
 		}
-	} elseif ( in_array( $bg, array( 'white', 'yellow', 'red', 'blue', 'black', 'grey' ), true ) ) {
+	} elseif ( in_array( $bg, array( 'white', 'black', 'grey', 'cerulean', 'blue' ), true ) ) {
 		$classes[] = $base . '--bg-' . $bg;
 	}
 

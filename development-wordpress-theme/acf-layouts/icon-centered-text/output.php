@@ -1,13 +1,15 @@
 <?php
 /**
  * Layout: Icon Centered Text
+ *
+ * @package DevelopmentTheme
  */
 
 $image    = get_sub_field( 'image' );
 $text     = get_sub_field( 'text' );
 $image_id = is_array( $image ) ? (int) $image['ID'] : 0;
 
-$colours = developmenttheme_layout_colour_settings( 'icon-centered-text', 'yellow', 'black' );
+$colours = developmenttheme_layout_colour_settings( 'icon-centered-text', 'cerulean', 'black' );
 $classes = array_merge( array( 'icon-centered-text' ), $colours['classes'] );
 $styles  = $colours['styles'];
 ?>
