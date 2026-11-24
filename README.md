@@ -2,7 +2,7 @@
 
 A personal WordPress development project I'm using to build and improve a reusable theme setup.
 
-The project consists of a parent theme and a child theme. The parent handles the main WordPress templates, ACF flexible content layouts and frontend assets, while the child theme is used for custom ACF Gutenberg blocks.
+The theme handles the main WordPress templates, ACF flexible content layouts and frontend assets.
 
 The aim is to have a starting point I can build on, while keeping the code organised and following WordPress development best practices.
 
@@ -10,16 +10,11 @@ The aim is to have a starting point I can build on, while keeping the code organ
 
 ```text
 development-wordpress-theme/
-development-wordpress-theme-child/
 ```
 
-**Parent theme — `development-wordpress-theme`**
+**Theme — `development-wordpress-theme`**
 
 Contains the main theme functionality, PHP templates, navigation walkers, ACF flexible content layouts and frontend build setup.
-
-**Child theme — `development-wordpress-theme-child`**
-
-Used for developing custom ACF Gutenberg blocks. Each block has its own configuration, PHP template and styling.
 
 ## Technologies
 
@@ -33,13 +28,11 @@ Used for developing custom ACF Gutenberg blocks. Each block has its own configur
 
 ## Installation
 
-Both theme folders should be placed inside a WordPress installation's `wp-content/themes/` directory.
+The theme folder should be placed inside a WordPress installation's `wp-content/themes/` directory and activated.
 
-ACF Pro is required for the flexible content layouts and custom blocks.
+ACF Pro is required for the flexible content layouts.
 
-The parent theme can be activated on its own. To use the custom ACF blocks, activate the child theme instead.
-
-See the [parent theme README](development-wordpress-theme/README.md) for development setup and build instructions.
+See the [theme README](development-wordpress-theme/README.md) for development setup and build instructions.
 
 ## Project status
 

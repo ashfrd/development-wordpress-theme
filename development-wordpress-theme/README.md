@@ -1,4 +1,4 @@
-# WordPress Parent Theme
+# WordPress Theme
 
 A custom WordPress starter theme I'm building for my development portfolio.
 
@@ -38,12 +38,6 @@ acf-layouts/text-and-image/
 
 The ACF field group configuration is stored in `acf-json/` so changes can be tracked in Git.
 
-## Child theme
-
-The accompanying child theme is used for custom ACF Gutenberg blocks.
-
-Blocks are registered using `block.json` and PHP render templates. Their ACF field groups are kept in the child theme, separate from the parent's flexible content fields.
-
 ## Frontend assets
 
 I'm using Gulp to compile the theme's SCSS and JavaScript.
@@ -64,7 +58,7 @@ Composer is also used for PHP_CodeSniffer and WordPress Coding Standards during 
 
 ### Setup
 
-From the parent theme directory, install the Node dependencies:
+From the theme directory, install the Node dependencies:
 
 ```bash
 npm ci
