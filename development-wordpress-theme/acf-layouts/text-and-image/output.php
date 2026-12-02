@@ -20,7 +20,7 @@ $classes = array_merge( array( 'text-and-image', $modifier ), $colours['classes'
 ?>
 
 <section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"<?php echo developmenttheme_layout_settings_attrs( $colours['styles'] ); ?>>
-	<div class="container text-and-image__inner">
+	<div class="container text-and-image__inner" data-reveal>
 		<div class="row align-items-center">
 			<div class="col-md-6 text-and-image__content<?php echo $is_reversed ? ' order-md-2' : ''; ?>">
 				<?php if ( $text ) : ?>

@@ -12,7 +12,7 @@ $styles  = $colours['styles'];
 ?>
 
 <section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"<?php echo developmenttheme_layout_settings_attrs( $styles ); ?>>
-	<div class="container card-grid__inner">
+	<div class="container card-grid__inner" data-reveal>
 		<div class="row justify-content-center">
 			<div class="col-lg-9 card-grid__content">
 				<?php if ( $text ) : ?>
@@ -44,17 +44,21 @@ $styles  = $colours['styles'];
 							<?php endif; ?>
 							<?php if ( $icon['url'] ) : ?>
 							<div class="card__icon">
-								<?php
-								echo wp_get_attachment_image(
-									$icon['ID'],
-									'full',
-									false,
-									array(
-										'class'   => 'card__icon-image',
-										'loading' => 'lazy',
-									)
-								);
-								?>
+								<?php if ( $icon['mime_type'] === 'image/svg+xml' ) : ?>
+									<?php echo file_get_contents( $icon['url'] ); ?>
+								<?php else : ?>
+									<?php
+									echo wp_get_attachment_image(
+										$icon['ID'],
+										'full',
+										false,
+										array(
+											'class'   => 'card__icon-image',
+											'loading' => 'lazy',
+										)
+									);
+									?>
+								<?php endif; ?>
 							</div>
 							<?php endif; ?>
 							<div class="card__content">

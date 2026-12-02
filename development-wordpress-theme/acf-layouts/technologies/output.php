@@ -12,7 +12,7 @@ $styles  = $colours['styles'];
 ?>
 
 <section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"<?php echo developmenttheme_layout_settings_attrs( $styles ); ?>>
-	<div class="container technologies__inner">
+	<div class="container technologies__inner" data-reveal>
 		<div class="row justify-content-center">
 			<div class="col-12 technologies__content">
 				<?php if ( $text ) : ?>

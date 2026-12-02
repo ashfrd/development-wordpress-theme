@@ -47,7 +47,7 @@ html {
   }
 
   &.is-stuck {
-    background: var(--text-primary);
+    background: var(--accent-primary-hover);
     border-bottom: 1px solid var(--border-quaternary);
     box-shadow: var(--shadow-lg);
   }

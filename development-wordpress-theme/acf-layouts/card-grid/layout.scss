@@ -23,14 +23,13 @@
       width: 78px;
       height: 78px;
     }
-  }
-
-  &__image {
-    display: inline-block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: bottom center;
+    img,
+    svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
   }
 
   &__text {

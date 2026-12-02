@@ -50,7 +50,7 @@ if ( $video_url ) :
 			?>
 		<?php endif; ?>
 
-		<div class="container hero__inner">
+		<div class="container hero__inner" data-reveal>
 			<div class="row justify-content-center">
 				<div class="col-lg-11 hero__content">
 					<?php if ( $text ) : ?>

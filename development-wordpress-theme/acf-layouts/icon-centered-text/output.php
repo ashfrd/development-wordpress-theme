@@ -15,7 +15,7 @@ $styles  = $colours['styles'];
 ?>
 
 <section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"<?php echo developmenttheme_layout_settings_attrs( $styles ); ?>>
-	<div class="container icon-centered-text__inner">
+	<div class="container icon-centered-text__inner" data-reveal>
 		<div class="row justify-content-center">
 			<div class="col-lg-9 icon-centered-text__content">
 				<?php if ( $image_id ) : ?>

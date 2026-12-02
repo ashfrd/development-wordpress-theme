@@ -18,7 +18,7 @@ $styles  = $colours['styles'];
 <section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"<?php echo developmenttheme_layout_settings_attrs( $styles ); ?>>
 	<div class="container cta-banner__inner">
 		<div class="row justify-content-center">
-			<div class="col-12 cta-banner__content">
+			<div class="col-12 cta-banner__content" data-reveal>
 				<div class="cta-banner__box">
 					<?php if ( $image_id ) : ?>
 						<div class="cta-banner__icon">
