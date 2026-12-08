@@ -115,6 +115,25 @@ class DevelopmentTheme_Asset_Loader {
 			);
 		}
 
+		$js_dependencies = array();
+		$particles_file  = 'assets/build/vendor/particles/particles.min.js';
+		$particles_path  = get_theme_file_path( $particles_file );
+
+		if ( file_exists( $particles_path ) ) {
+			wp_register_script(
+				'developmenttheme-particles',
+				get_theme_file_uri( $particles_file ),
+				array(),
+				(string) filemtime( $particles_path ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+
+			$js_dependencies[] = 'developmenttheme-particles';
+		}
+
 		$js_file = 'assets/build/js/theme.min.js';
 		$js_path = get_theme_file_path( $js_file );
 
@@ -122,7 +141,7 @@ class DevelopmentTheme_Asset_Loader {
 			wp_enqueue_script(
 				'developmenttheme-script',
 				get_theme_file_uri( $js_file ),
-				array(),
+				$js_dependencies,
 				(string) filemtime( $js_path ),
 				array(
 					'in_footer' => true,

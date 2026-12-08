@@ -116,6 +116,36 @@
                             ]
                         },
                         {
+                            "key": "field_6b17e7d720b2a",
+                            "label": "Background Type",
+                            "name": "background_type",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "image": "Image",
+                                "video": "Video",
+                                "particles": "Particles"
+                            },
+                            "default_value": false,
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0
+                        },
+                        {
                             "key": "field_6ae8967c64be9",
                             "label": "Image",
                             "name": "image",
@@ -123,7 +153,34 @@
                             "type": "image",
                             "instructions": "",
                             "required": 0,
-                            "conditional_logic": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_6ae8968a64bea",
+                                        "operator": "==",
+                                        "value": "centered_bg"
+                                    },
+                                    {
+                                        "field": "field_6b17e7d720b2a",
+                                        "operator": "==",
+                                        "value": "image"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_6ae8968a64bea",
+                                        "operator": "==",
+                                        "value": "centered_image"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_6ae8968a64bea",
+                                        "operator": "==",
+                                        "value": "text_image"
+                                    }
+                                ]
+                            ],
                             "wrapper": {
                                 "width": "",
                                 "class": "",
@@ -155,6 +212,11 @@
                                         "field": "field_6ae8968a64bea",
                                         "operator": "==",
                                         "value": "centered_bg"
+                                    },
+                                    {
+                                        "field": "field_6b17e7d720b2a",
+                                        "operator": "==",
+                                        "value": "video"
                                     }
                                 ]
                             ],
@@ -1629,5 +1691,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1795518652
+    "modified": 1796728996
 }

@@ -20,7 +20,7 @@
 			<?php foreach ( $social_links as $slug => $social ) : ?>
 				<?php $icon = get_template_directory() . '/assets/build/vectors/' . $slug . '.svg'; ?>
 			<li class="mainHeader__socials-item mainHeader__socials-item--<?php echo esc_attr( $slug ); ?>">
-				<a class="mainHeader__socials-link" href="<?php echo esc_url( $social['url'] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $social['label'] ); ?>">
+				<a class="mainHeader__socials-link" href="<?php echo esc_url( $social['url'] ); ?>"<?php echo 'email' === $slug ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> aria-label="<?php echo esc_attr( $social['label'] ); ?>">
 				<?php if ( file_exists( $icon ) ) : ?>
 					<span class="mainHeader__socials-icon" aria-hidden="true"><?php echo file_get_contents( $icon ); // Theme-bundled SVG, not user input. ?></span>
 				<?php else : ?>

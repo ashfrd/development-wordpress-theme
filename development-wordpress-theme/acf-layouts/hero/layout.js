@@ -1,5 +1,9 @@
 (function () {
   'use strict';
 
-  // Hero layout behaviour goes here.
+  const particles = document.getElementById('particles-js');
+
+  if (particles && typeof particlesJS !== 'undefined' && particles.dataset.config) {
+    particlesJS.load('particles-js', particles.dataset.config);
+  }
 })();
