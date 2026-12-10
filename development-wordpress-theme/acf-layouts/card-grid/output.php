@@ -33,6 +33,11 @@ $styles  = $colours['styles'];
 							$text       = get_sub_field( 'text' );
 							$button     = get_sub_field( 'button' );
 							$card_style = get_sub_field( 'card_style' );
+
+							$link_label = '';
+						if ( $button ) {
+							$link_label = ! empty( $button['title'] ) ? $button['title'] : trim( wp_strip_all_tags( (string) $text ) );
+						}
 						?>
 						<article class="card <?php echo esc_attr( $card_style ); ?>
 						<?php
@@ -40,7 +45,7 @@ $styles  = $colours['styles'];
 							?>
 							card--tilt<?php endif; ?>">
 							<?php if ( $button ) : ?>
-								<a href="<?php echo esc_url( $button['url'] ); ?>" class="card__link"></a>
+								<a href="<?php echo esc_url( $button['url'] ); ?>" class="card__link"<?php echo $link_label ? ' aria-label="' . esc_attr( $link_label ) . '"' : ''; ?>></a>
 							<?php endif; ?>
 							<?php if ( $icon['url'] ) : ?>
 							<div class="card__icon">
@@ -68,7 +73,7 @@ $styles  = $colours['styles'];
 							</div>
 							<div class="card__button">
 								<?php if ( $button ) : ?>
-									<i class="fa-solid fa-arrow-right"></i>
+									<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 								<?php endif; ?>
 							</div>
 						</article>

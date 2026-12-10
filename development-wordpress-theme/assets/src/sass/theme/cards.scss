@@ -28,9 +28,9 @@
   transform-origin: center center;
 
   transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    background-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   &:hover {
     border-color: var(--border-primary);
@@ -52,7 +52,7 @@
     );
 
     opacity: var(--shine-opacity);
-    transition: opacity 0.3s ease;
+    transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .card__link {

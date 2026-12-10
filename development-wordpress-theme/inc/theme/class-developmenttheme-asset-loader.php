@@ -9,8 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Loads front-end stylesheets and scripts for the theme.
+ */
 class DevelopmentTheme_Asset_Loader {
 
+	/**
+	 * Registers front-end asset loading hooks.
+	 */
 	public function __construct() {
 		add_action(
 			'wp_enqueue_scripts',
@@ -22,6 +28,39 @@ class DevelopmentTheme_Asset_Loader {
 			10,
 			2
 		);
+		add_filter(
+			'style_loader_tag',
+			array( $this, 'defer_fontawesome_styles' ),
+			10,
+			2
+		);
+	}
+
+	/**
+	 * Load Font Awesome stylesheets without blocking the initial render.
+	 *
+	 * @param string $tag    The link tag HTML.
+	 * @param string $handle The stylesheet handle.
+	 * @return string
+	 */
+	public function defer_fontawesome_styles( $tag, $handle ) {
+		if ( 0 !== strpos( $handle, 'developmenttheme-fa-' ) || is_admin() ) {
+			return $tag;
+		}
+
+		$deferred = preg_replace(
+			"/media=(['\"])all\\1/",
+			"media=\"print\" onload=\"this.media='all'\"",
+			$tag,
+			1,
+			$count
+		);
+
+		if ( ! $count ) {
+			return $tag;
+		}
+
+		return $deferred . '<noscript>' . $tag . '</noscript>';
 	}
 
 	/**
@@ -92,6 +131,9 @@ class DevelopmentTheme_Asset_Loader {
 		return $dependencies;
 	}
 
+	/**
+	 * Enqueues front-end stylesheets and scripts.
+	 */
 	public function enqueue_assets() {
 
 		wp_enqueue_style(

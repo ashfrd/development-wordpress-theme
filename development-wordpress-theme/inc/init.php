@@ -1,4 +1,9 @@
 <?php
+/**
+ * Initializes theme includes.
+ *
+ * @package DevelopmentTheme
+ */
 
 $include_dir = trailingslashit( get_template_directory() ) . 'inc/';
 
@@ -11,7 +16,7 @@ require_once $include_dir . 'helpers/footer-walker.php';
 require_once $include_dir . 'theme/acf.php';
 require_once $include_dir . 'theme/acf-layouts.php';
 require_once $include_dir . 'theme/ajax-loaders.php';
-require_once $include_dir . 'theme/asset-loader.php';
+require_once $include_dir . 'theme/class-developmenttheme-asset-loader.php';
 require_once $include_dir . 'theme/customizer.php';
 require_once $include_dir . 'theme/templates.php';
 
