@@ -1,0 +1,49 @@
+.gsap-text-reveal {
+  padding: 80px 0;
+  text-align: center;
+
+  @include media-breakpoint-up(lg) {
+    padding: 126px 0;
+  }
+
+  &__text {
+    h1,
+    h2,
+    h3,
+    p {
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+  }
+
+  &__code {
+    margin-top: 40px;
+    text-align: left;
+    max-height: 400px;
+    border-radius: 8px;
+
+    @include media-breakpoint-up(lg) {
+      margin-top: 64px;
+    }
+
+    pre {
+      background-color: #1e1e1e;
+      color: #f5f5f5;
+      padding: 24px;
+      border-radius: 8px;
+      overflow-y: auto;
+      max-height: 400px;
+      margin: 0;
+    }
+
+    code {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: inherit;
+    }
+  }
+}

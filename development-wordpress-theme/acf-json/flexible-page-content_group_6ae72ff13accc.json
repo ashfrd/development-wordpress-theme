@@ -1669,6 +1669,11 @@
                 "param": "post_type",
                 "operator": "==",
                 "value": "page"
+            },
+            {
+                "param": "post_template",
+                "operator": "!=",
+                "value": "template-code-exp-gsap.php"
             }
         ],
         [
@@ -1691,5 +1696,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796728996
+    "modified": 1797252130
 }

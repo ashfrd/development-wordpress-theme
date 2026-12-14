@@ -184,7 +184,10 @@ class DevelopmentTheme_Asset_Loader {
 			$scrolltrigger_file = 'assets/build/vendor/gsap/ScrollTrigger.min.js';
 			$scrolltrigger_path = get_theme_file_path( $scrolltrigger_file );
 
-			if ( file_exists( $gsap_path ) && file_exists( $scrolltrigger_path ) ) {
+			$splittext_file = 'assets/build/vendor/gsap/SplitText.min.js';
+			$splittext_path = get_theme_file_path( $splittext_file );
+
+			if ( file_exists( $gsap_path ) && file_exists( $scrolltrigger_path ) && file_exists( $splittext_path ) ) {
 				wp_register_script(
 					'developmenttheme-gsap',
 					get_theme_file_uri( $gsap_file ),
@@ -207,7 +210,20 @@ class DevelopmentTheme_Asset_Loader {
 					)
 				);
 
+				wp_register_script(
+					'developmenttheme-splittext',
+					get_theme_file_uri( $splittext_file ),
+					array( 'developmenttheme-gsap' ),
+					(string) filemtime( $splittext_path ),
+					array(
+						'in_footer' => true,
+						'strategy'  => 'defer',
+					)
+				);
+
+				// Registered scripts only load when something depends on them.
 				$js_dependencies[] = 'developmenttheme-scrolltrigger';
+				$js_dependencies[] = 'developmenttheme-splittext';
 			}
 		}
 
