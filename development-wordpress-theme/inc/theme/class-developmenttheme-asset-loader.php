@@ -176,6 +176,41 @@ class DevelopmentTheme_Asset_Loader {
 			$js_dependencies[] = 'developmenttheme-particles';
 		}
 
+		// GSAP is only needed by the Code Experiment GSAP template.
+		if ( is_page_template( 'template-code-exp-gsap.php' ) ) {
+			$gsap_file = 'assets/build/vendor/gsap/gsap.min.js';
+			$gsap_path = get_theme_file_path( $gsap_file );
+
+			$scrolltrigger_file = 'assets/build/vendor/gsap/ScrollTrigger.min.js';
+			$scrolltrigger_path = get_theme_file_path( $scrolltrigger_file );
+
+			if ( file_exists( $gsap_path ) && file_exists( $scrolltrigger_path ) ) {
+				wp_register_script(
+					'developmenttheme-gsap',
+					get_theme_file_uri( $gsap_file ),
+					array(),
+					(string) filemtime( $gsap_path ),
+					array(
+						'in_footer' => true,
+						'strategy'  => 'defer',
+					)
+				);
+
+				wp_register_script(
+					'developmenttheme-scrolltrigger',
+					get_theme_file_uri( $scrolltrigger_file ),
+					array( 'developmenttheme-gsap' ),
+					(string) filemtime( $scrolltrigger_path ),
+					array(
+						'in_footer' => true,
+						'strategy'  => 'defer',
+					)
+				);
+
+				$js_dependencies[] = 'developmenttheme-scrolltrigger';
+			}
+		}
+
 		$js_file = 'assets/build/js/theme.min.js';
 		$js_path = get_theme_file_path( $js_file );
 

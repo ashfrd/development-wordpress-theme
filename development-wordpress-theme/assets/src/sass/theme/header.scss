@@ -135,6 +135,8 @@ html {
     &:focus-visible,
     &.active {
       color: var(--accent-peach);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
     }
   }
 
